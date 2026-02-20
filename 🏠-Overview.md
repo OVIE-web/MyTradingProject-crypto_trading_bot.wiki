@@ -330,7 +330,7 @@ The **Crypto Trading Bot** is a production-ready cryptocurrency trading automati
 
 - **Real-time Market Analysis** - Fetches OHLCV data from Binance
 - **Machine Learning** - XGBoost models for trade signal prediction
-- **Technical Analysis** - RSI, MACD, Bollinger Bands indicators
+- **Technical Analysis** - RSI, Moving Averages, Bollinger Bands indicators
 - **Automated Trading** - Market order execution on Binance
 - **Portfolio Management** - Real-time balance and position tracking
 - **Notifications** - Telegram and email alerts for trades
@@ -399,24 +399,24 @@ Notifications (Telegram/Email)
 
 ### Level 1: User Documentation
 For people who want to **run** the bot:
-- [[Project Setup](https://claude.ai/chat/project-setup)](project-setup)
-- [[Docker & Deployment](https://claude.ai/chat/docker-deployment)](docker-deployment)
-- [[Configuration Reference](https://claude.ai/chat/configuration-reference)](configuration-reference)
-- [[Troubleshooting](https://claude.ai/chat/troubleshooting)](troubleshooting)
+- [[Project Setup]](project-setup)
+- [[Docker & Deployment]](docker-deployment)
+- [[Configuration Reference]](configuration-reference)
+- [[Troubleshooting]](troubleshooting)
 
 ### Level 2: Developer Documentation
 For people who want to **develop** features:
-- [[Local Development Guide](https://claude.ai/chat/local-development-guide)](local-development-guide)
-- [[Testing Framework](https://claude.ai/chat/testing-framework)](testing-framework)
-- [[Contributing Guide](https://claude.ai/chat/contributing-guide)](contributing-guide)
-- [[API Reference](https://claude.ai/chat/api-reference-fastapi)](api-reference-fastapi)
+- [[Local Development Guide]](local-development-guide)
+- [[Testing Framework]](testing-framework)
+- [[Contributing Guide]](contributing-guide)
+- [[API Reference]](api-reference-fastapi)
 
 ### Level 3: Advanced Documentation
 For people who want to **understand internals**:
-- [[ML Pipeline](https://claude.ai/chat/ml-pipeline)](ml-pipeline)
-- [[Feature Engineering](https://claude.ai/chat/feature-engineering)](feature-engineering)
-- [[Model Training](https://claude.ai/chat/model-training)](model-training)
-- [[Architecture Design](https://claude.ai/chat/docker-deployment)](docker-deployment)
+- [[ML Pipeline]](ml-pipeline)
+- [[Feature Engineering]](feature-engineering)
+- [[Model Training]](model-training)
+- [[Architecture Design]](docker-deployment)
 
 ---
 
@@ -448,28 +448,28 @@ For people who want to **understand internals**:
 ## 📚 Common Tasks
 
 ### "I want to set up the bot locally"
-→ [[Project Setup](https://claude.ai/chat/project-setup)](project-setup) + [[Local Development Guide](https://claude.ai/chat/local-development-guide)](local-development-guide)
+→ [[Project Setup]](project-setup) + [[Local Development Guide]](local-development-guide)
 
 ### "I want to understand the ML pipeline"
-→ [[ML Pipeline](https://claude.ai/chat/ml-pipeline)](ml-pipeline) + [[Feature Engineering](https://claude.ai/chat/feature-engineering)](feature-engineering)
+→ [[ML Pipeline]](ml-pipeline) + [[Feature Engineering]](feature-engineering)
 
 ### "I want to add a new trading indicator"
-→ [[Feature Engineering](https://claude.ai/chat/feature-engineering)](feature-engineering) + [[Testing Framework](https://claude.ai/chat/testing-framework)](testing-framework)
+→ [[Feature Engineering]](feature-engineering) + [[Testing Framework]](testing-framework)
 
 ### "I want to train a better model"
-→ [[Model Training](https://claude.ai/chat/model-training)](model-training) + [[Predictions & Evaluation](https://claude.ai/chat/predictions-evaluation)](predictions-evaluation)
+→ [[Model Training]](model-training) + [[Predictions & Evaluation]](predictions-evaluation)
 
 ### "I want to add email alerts"
-→ [[Email Alerts](https://claude.ai/chat/email-alerts)](email-alerts) + [[Unified Notifier](https://claude.ai/chat/unified-notifier)](unified-notifier)
+→ [[Email Alerts]](email-alerts) + [[Unified Notifier]](unified-notifier)
 
 ### "I want to deploy to the cloud"
-→ [[Docker & Deployment](https://claude.ai/chat/docker-deployment)](docker-deployment) + [[Secrets Management](https://claude.ai/chat/secrets-management)](secrets-management)
+→ [[Docker & Deployment]](docker-deployment) + [[Secrets Management]](secrets-management)
 
 ### "I want to contribute"
-→ [[Contributing Guide](https://claude.ai/chat/contributing-guide)](contributing-guide) + [[Local Development Guide](https://claude.ai/chat/local-development-guide)](local-development-guide)
+→ [[Contributing Guide]](contributing-guide) + [[Local Development Guide]](local-development-guide)
 
 ### "Something is broken"
-→ [[Troubleshooting](https://claude.ai/chat/troubleshooting)](troubleshooting) + [[Error Handling](https://claude.ai/chat/error-handling)](error-handling)
+→ [[Troubleshooting]](troubleshooting) + [[Error Handling]](error-handling)
 
 ---
 
@@ -488,9 +488,9 @@ For people who want to **understand internals**:
 
 Want to help improve the bot?
 
-1. Read [[Contributing Guide](https://claude.ai/chat/contributing-guide)](contributing-guide)
-2. Follow [[Local Development Guide](https://claude.ai/chat/local-development-guide)](local-development-guide)
-3. Write tests (see [[Testing Framework](https://claude.ai/chat/testing-framework)](testing-framework))
+1. Read [[Contributing Guide]](contributing-guide)
+2. Follow [[Local Development Guide]](local-development-guide)
+3. Write tests (see [[Testing Framework]](testing-framework))
 4. Submit a pull request
 5. See your code merged! 🎉
 
@@ -508,7 +508,7 @@ All community members must follow our [[Code of Conduct](https://github.com/OVIE
 | **v1.1.0** | Planned | Q2 2026 | Multi-pair trading, advanced risk management |
 | **v2.0.0** | Planned | Q4 2026 | More exchanges, mobile app, advanced analytics |
 
-See: **[[Roadmap](https://claude.ai/chat/roadmap)](roadmap)** for full details.
+See: **[[Roadmap]](roadmap)** for full details.
 
 ---
 
@@ -531,7 +531,7 @@ See: **[[Roadmap](https://claude.ai/chat/roadmap)](roadmap)** for full details.
 - Secure database connections
 - API key rotation support
 
-See: **[[Secrets Management](https://claude.ai/chat/secrets-management)](secrets-management)** for details.
+See: **[[Secrets Management]](secrets-management)** for details.
 
 ---
 
@@ -575,16 +575,16 @@ This wiki is maintained by the community. To:
 ## 🎓 Next Steps
 
 ### New User?
-Start with: **[[Project Setup](https://claude.ai/chat/project-setup)](project-setup)** → **[[Local Development Guide](https://claude.ai/chat/local-development-guide)](local-development-guide)**
+Start with: **[[Project Setup]](project-setup)** → **[[Local Development Guide]](local-development-guide)**
 
 ### Want to Contribute?
-Start with: **[[Contributing Guide](https://claude.ai/chat/contributing-guide)](contributing-guide)** → **[[Testing Framework](https://claude.ai/chat/testing-framework)](testing-framework)**
+Start with: **[[Contributing Guide]](contributing-guide)** → **[[Testing Framework]](testing-framework)**
 
 ### ML Enthusiast?
-Start with: **[[ML Pipeline](https://claude.ai/chat/ml-pipeline)](ml-pipeline)** → **[[Model Training](https://claude.ai/chat/model-training)](model-training)**
+Start with: **[[ML Pipeline]](ml-pipeline)** → **[[Model Training]](model-training)**
 
 ### DevOps Engineer?
-Start with: **[[Docker & Deployment](https://claude.ai/chat/docker-deployment)](docker-deployment)** → **[[GitHub Actions CI/CD](https://claude.ai/chat/github-actions-cicd)](github-actions-cicd)**
+Start with: **[[Docker & Deployment]](docker-deployment)** → **[[GitHub Actions CI/CD]](github-actions-cicd)**
 
 ---
 
@@ -594,21 +594,21 @@ Start with: **[[Docker & Deployment](https://claude.ai/chat/docker-deployment)](
 A: Yes, but start with small amounts and thoroughly test with paper trading first.
 
 **Q: What trading pairs does it support?**
-A: Currently Binance SPOT trading. See [[Roadmap](https://claude.ai/chat/roadmap)](roadmap) for expansion plans.
+A: Currently Binance SPOT trading. See [[Roadmap]](roadmap) for expansion plans.
 
 **Q: How often does it trade?**
 A: Configurable. Currently optimized for 1-hour intervals.
 
 **Q: Can I add custom indicators?**
-A: Yes! See [[Feature Engineering](https://claude.ai/chat/feature-engineering)](feature-engineering).
+A: Yes! See [[Feature Engineering]](feature-engineering).
 
 **Q: How do I deploy to the cloud?**
-A: See [[Docker & Deployment](https://claude.ai/chat/docker-deployment)](docker-deployment) for GCP, AWS, Azure guides.
+A: See [[Docker & Deployment]](docker-deployment) for GCP, AWS, Azure guides.
 
 **Q: Where do I report bugs?**
 A: [[GitHub Issues](https://github.com/OVIE-web/MyTradingProject-crypto_trading_bot/issues)](https://github.com/OVIE-web/MyTradingProject-crypto_trading_bot/issues)
 
-More FAQs in: **[[Troubleshooting](https://claude.ai/chat/troubleshooting)](troubleshooting)**
+More FAQs in: **[[Troubleshooting]](troubleshooting)**
 
 ---
 
@@ -623,7 +623,7 @@ More FAQs in: **[[Troubleshooting](https://claude.ai/chat/troubleshooting)](trou
 
 ## 📊 Last Updated
 
-**Date**: February 19, 2026  
+**Date**: February 2026  
 **Status**: Active Development  
 **Version**: v1.0.0-beta  
 **Contributors**: Community-driven  
