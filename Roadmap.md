@@ -385,7 +385,7 @@ Kraken integration | ⭐⭐ (5) | Low | #XX
 <li>DevOps engineers</li>
 <li>Technical writers</li>
 </ul>
-<p><strong>Interested?</strong> See <a href="https://claude.ai/chat/contributing-guide">Contributing Guide</a> to get started!</p>
+<p><strong>Interested?</strong> See <a href=>Contributing Guide</a> to get started!</p>
 <hr>
 <h2>📅 Timeline Overview</h2>
 <pre><code>Q1 2026          Q2 2026          Q3 2026          Q4 2026
@@ -438,23 +438,23 @@ Kraken integration | ⭐⭐ (5) | Low | #XX
 <h2>🚀 Next Steps</h2>
 <h3>For Users</h3>
 <ol>
-<li><a href="https://claude.ai/chat/project-setup">Get started</a> with v1.0.0-beta</li>
+<li><a href=">Get started</a> with v1.0.0-beta</li>
 <li><a href="https://github.com/OVIE-web/MyTradingProject-crypto_trading_bot/discussions">Join discussions</a></li>
 <li>Vote on features you want</li>
 <li>Share feedback and experiences</li>
 </ol>
 <h3>For Contributors</h3>
 <ol>
-<li>Read <a href="https://claude.ai/chat/contributing-guide">Contributing Guide</a></li>
+<li>Read <a href=">Contributing Guide</a></li>
 <li>Pick an <a href="https://github.com/OVIE-web/MyTradingProject-crypto_trading_bot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">issue to work on</a></li>
-<li>Set up <a href="https://claude.ai/chat/local-development-guide">local development</a></li>
+<li>Set up <a href=>local development</a></li>
 <li>Submit your PR!</li>
 </ol>
 <h3>For Developers</h3>
 <ol>
-<li>Review <a href="https://claude.ai/chat/ml-pipeline">ML Pipeline</a> architecture</li>
-<li>Explore <a href="https://claude.ai/chat/testing-framework">testing framework</a></li>
-<li>Understand <a href="https://claude.ai/chat/feature-engineering">feature engineering</a></li>
+<li>Review <a href=>ML Pipeline</a> architecture</li>
+<li>Explore <a href=>testing framework</a></li>
+<li>Understand <a href=>feature engineering</a></li>
 <li>Start contributing!</li>
 </ol>
 <hr>
@@ -465,7 +465,7 @@ Kraken integration | ⭐⭐ (5) | Low | #XX
 <li><strong>Email</strong>: <a href="mailto:oviemsaniyo30@gmail.com">oviemsaniyo30@gmail.com</a></li>
 </ul>
 <hr>
-<p><strong>Last Updated</strong>: February 19, 2026<br>
+<p><strong>Last Updated</strong>: February 2026<br>
 <strong>Roadmap Version</strong>: v1.0<br>
 <strong>Next Review</strong>: May 2026<br>
 <strong>Status</strong>: Community-Driven</p>
