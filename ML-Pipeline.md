@@ -494,3 +494,80 @@ Confidence:  [0.95, 0.72, 0.58, 0.88, 0.91]
 | `src/model_registry.py` | PostgreSQL model storage | `ModelRegistry` class |
 
 ---
+
+## 🧪 Testing the Pipeline
+
+### Unit Tests by Stage
+
+```bash
+# Stage 1: Data Loading
+uv run pytest tests/test_data_loader.py -v
+
+# Stage 2 & 3: [Feature Engineering]
+uv run pytest tests/test_feature_engineer.py -v
+
+# Stage 5-7: [Model Training] & Prediction
+uv run pytest tests/test_model_manager.py -v
+uv run pytest tests/test_train_only.py -v
+```
+
+### Integration Test
+
+```bash
+# End-to-end pipeline test
+uv run pytest tests/test_train_only.py
+```
+
+**Test Coverage**: 59 tests passing, 45.44% coverage
+
+---
+
+## ⚠️ Important Notes
+
+### Class Label Mapping
+
+**User-facing signals**: `-1` (Sell), `0` (Hold), `1` (Buy)  
+**Internal XGBoost labels**: `0`, `1`, `2`  
+**Conversion**: `user_signal = xgb_prediction - 1`
+
+### Feature Requirements
+
+- All features must be numeric (DataFrames are auto-filtered to numeric columns)
+- Binary features (ma_cross, signal) preserved as-is during normalization
+- NaN values must be handled before normalization
+
+### Model Persistence
+
+- Models saved as JSON: `src/models/xgboost_model.json`
+- Metadata saved locally: `src/models/xgboost_model_metadata.json`
+- Optional: Registry in PostgreSQL (`model_registry` table)
+
+---
+
+## 🔗 Related Pages
+
+- **[Feature Engineering](feature-engineering)** - Detailed indicator explanations
+- **[Model Training](model-training)** - Hyperparameter tuning guide
+- **[[Predictions & Evaluation]](predictions-evaluation)** - Advanced analysis
+- **[[Local Development Guide]](local-development-guide)** - Running the pipeline
+- **[[Testing Framework]](testing-framework)** - How to write tests
+
+---
+
+## 🆘 Troubleshooting
+
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| **Missing required columns** | CSV schema invalid | Check [[Stage 1]](#stage-1-data-loading--preprocessing) for required columns |
+| **NaN values in output** | Insufficient data for rolling indicators | Ensure dataset has >50 rows |
+| **Low model accuracy** | Poor feature quality | Review [[Stage 2]](#stage-2-technical-indicator-calculation) indicators |
+| **Prediction fails** | Non-numeric features present | Filter to numeric columns in [[Stage 7]](#stage-7-inference--predictions) |
+| **Model not loading** | File path incorrect | Check `MODEL_SAVE_PATH` in config |
+
+---
+
+**Last Updated**: February 2026  
+**Status**: Production Ready  
+**Tests**: 59 passing, 45.44% coverage  
+**Complexity**: Advanced  
+**Prerequisites**: Python ML basics, pandas, NumPy, scikit-learn, XGBoost
