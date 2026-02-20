@@ -515,50 +515,10 @@ uv run pytest tests/test_train_only.py -v
 
 ```bash
 # End-to-end pipeline test
-uv run pytest tests/test_train_only.py::test_train_only_model -v
+uv run pytest tests/test_train_only.py
 ```
 
 **Test Coverage**: 59 tests passing, 45.44% coverage
-
----
-
-## 📊 Data Flow Example
-
-### Input Data
-```
-timestamp    | open  | high  | low   | close | volume
--------------|-------|-------|-------|-------|--------
-2023-01-01   | 100.0 | 105.0 | 95.0  | 102.5 | 1000
-2023-01-02   | 102.5 | 107.0 | 100.0 | 105.0 | 1100
-2023-01-03   | 105.0 | 108.0 | 104.0 | 106.5 | 950
-```
-
-### After Indicators
-```
-timestamp    | close | rsi  | bb_upper | sma_20 | signal
--------------|-------|------|----------|--------|--------
-2023-01-25   | 110.5 | 65.2 | 112.3    | 108.2  | -1
-2023-01-26   | 109.8 | 58.1 | 111.8    | 109.1  | 0
-2023-01-27   | 111.2 | 72.5 | 113.1    | 110.0  | -1
-```
-
-### After Normalization
-```
-timestamp    | rsi      | bb_upper | sma_20   | ... | signal
--------------|----------|----------|----------|-----|--------
-2023-01-25   | +1.23    | +0.95    | -0.12    | ... | -1
-2023-01-26   | -0.45    | -0.22    | +0.08    | ... | 0
-2023-01-27   | +1.89    | +1.12    | +0.31    | ... | -1
-```
-
-### Prediction
-```
-Sample: [1.23, 0.95, -0.12, ...]
-Probabilities: [0.15, 0.20, 0.65]  (for classes 0, 1, 2)
-Prediction: argmax([0.15, 0.20, 0.65]) - 1 = 2 - 1 = 1
-Confidence: max([0.15, 0.20, 0.65]) = 0.65
-Signal: BUY (1) with 65% confidence
-```
 
 ---
 
@@ -601,7 +561,7 @@ Signal: BUY (1) with 65% confidence
 | **Missing required columns** | CSV schema invalid | Check [[Stage 1]](#stage-1-data-loading--preprocessing) for required columns |
 | **NaN values in output** | Insufficient data for rolling indicators | Ensure dataset has >50 rows |
 | **Low model accuracy** | Poor feature quality | Review [[Stage 2]](#stage-2-technical-indicator-calculation) indicators |
-| **Prediction fails** | Non-numeric features present | Filter to numeric columns in [[Stage 7](https://claude.ai/chat/99b07d16-8bde-4167-9b01-50ea5e78d593#stage-7-inference--predictions)](#stage-7-inference--predictions) |
+| **Prediction fails** | Non-numeric features present | Filter to numeric columns in [[Stage 7]](#stage-7-inference--predictions) |
 | **Model not loading** | File path incorrect | Check `MODEL_SAVE_PATH` in config |
 
 ---
