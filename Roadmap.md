@@ -11,7 +11,7 @@
 <ul>
 <li>✅ Core trading bot with automated order execution</li>
 <li>✅ XGBoost ML models for trade predictions</li>
-<li>✅ Technical indicators (RSI, MACD, Bollinger Bands)</li>
+<li>✅ Technical indicators (RSI, Moving Avarages, Bollinger Bands)</li>
 <li>✅ PostgreSQL database with trade history</li>
 <li>✅ FastAPI REST API with 8+ endpoints</li>
 <li>✅ Streamlit real-time dashboard</li>
@@ -259,6 +259,7 @@ Response Time | <24 hours | <12 hours
 <p>Have ideas? <a href="https://github.com/OVIE-web/MyTradingProject-crypto_trading_bot/discussions">Join the discussion</a>!</p>
 <p>Last updated: February 2026</p></body></html><!--EndFragment-->
 </body>
+
 </html># 🧭 Roadmap
 
 ## Vision
@@ -276,7 +277,7 @@ The Crypto Trading Bot roadmap outlines our planned features, improvements, and 
 #### Features Delivered
 - ✅ Core trading bot with automated order execution
 - ✅ XGBoost ML models for trade predictions
-- ✅ Technical indicators (RSI, MACD, Bollinger Bands)
+- ✅ Technical indicators (RSI, Moving Averags, Bollinger Bands)
 - ✅ PostgreSQL database with trade history
 - ✅ FastAPI REST API with 8+ endpoints
 - ✅ Streamlit real-time dashboard
