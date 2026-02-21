@@ -5,7 +5,7 @@
 <strong>Documentation</strong>: <code>http://localhost:8000/docs</code> (Swagger UI)<br>
 <strong>Alternative Docs</strong>: <code>http://localhost:8000/redoc</code> (ReDoc)</p>
 <h2>API Structure</h2>
-<pre><code>src/main_api.py          # Main FastAPI application
+<pre><code>src.main_api:app --reload          # Main FastAPI application
 └── routers/
     ├── predict.py      # Prediction endpoints
     └── trades.py       # Trade history endpoints
