@@ -5,37 +5,7 @@
 <p><strong>Complete guide to monitoring, logging, debugging, and troubleshooting</strong></p>
 </blockquote>
 <hr>
-<h2>Logging Architecture</h2>
-<h3>Log Levels</h3>
 
-Level | Severity | Use Case
--- | -- | --
-DEBUG | 10 | Detailed diagnostic information
-INFO | 20 | Confirmation of successful events
-WARNING | 30 | Warning, something unexpected
-ERROR | 40 | Error, but system continues
-CRITICAL | 50 | Critical error, system may fail
-
-
-<hr>
-<h2>🔗 Related Pages</h2>
-<ul>
-<li><strong><a href=Local Development Guide</a></strong> - Development setup</li>
-<li><strong><a href=Docker &amp; Deployment</a></strong> - Container management</li>
-<li><strong><a href=GitHub Actions CI/CD</a></strong> - Automated testing</li>
-</ul>
-<hr>
-<p><strong>Last Updated</strong>: February 19, 2026<br>
-<strong>Status</strong>: Production Ready<br>
-<strong>Log Format</strong>: Structured JSON support<br>
-<strong>Monitoring</strong>: Real-time dashboard available</p>
-<p>✅ Complete monitoring and logging system</p></body></html><!--EndFragment-->
-</body>
-</html># 📈 Monitoring & Logging
-
-> **Complete guide to monitoring, logging, debugging, and troubleshooting**
-
----
 
 ## Logging Architecture
 
