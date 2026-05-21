@@ -1,251 +1,274 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>✨ Changelog</h1>
-<blockquote>
-<p><strong>Complete history of changes, updates, and releases</strong></p>
-</blockquote>
-<p>All notable changes to this project will be documented in this file.</p>
-<p>The format is based on <a href="https://keepachangelog.com/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/">Semantic Versioning</a>.</p>
-<hr>
-<h2>[1.0.0-beta] - 2026-02-19</h2>
-<h3>Initial Release</h3><html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>✨ Changelog</h1>
-<blockquote>
-<p><strong>Complete history of changes, updates, and releases</strong></p>
-</blockquote>
-<p>All notable c
-<p>This is the first public release of the Crypto Trading Bot. It includes the core trading functionality with XGBoost ML models and comprehensive infrastructure.</p>
-<h3>Added</h3>
-<p><strong>Core Features</strong>:</p>
-<ul>
-<li>✅ Automated trade execution on Binance (market orders)</li>
-<li>✅ Real-time OHLCV data fetching from Binance API</li>
-<li>✅ Single cryptocurrency pair support (BTCUSDT)</li>
-<li>✅ Position sizing based on account risk percentage</li>
-</ul>
-<p><strong>Machine Learning</strong>:</p>
-<ul>
-<li>✅ XGBoost signal prediction (3-class: -1/Sell, 0/Hold, 1/Buy)</li>
-<li>✅ 11 technical indicators (RSI, Bollinger Bands, SMA, ATR, MACD indicators)</li>
-<li>✅ Feature engineering pipeline with StandardScaler normalization</li>
-<li>✅ Backtesting engine with walk-forward analysis</li>
-<li>✅ Model versioning and persistence (JSON format)</li>
-<li>✅ Optional PostgreSQL model registry</li>
-</ul>
-<p><strong>Backend &amp; API</strong>:</p>
-<ul>
-<li>✅ FastAPI REST API with 8+ endpoints</li>
-<li>✅ Async/await architecture for non-blocking I/O</li>
-<li>✅ PostgreSQL database for trade history and configuration</li>
-<li>✅ SQLAlchemy ORM with Trade model</li>
-<li>✅ Environment-based configuration system</li>
-<li>✅ Comprehensive error handling</li>
-</ul>
-<p><strong>Frontend &amp; Monitoring</strong>:</p>
-<ul>
-<li>✅ Streamlit real-time trading dashboard</li>
-<li>✅ Live portfolio visualization</li>
-<li>✅ Trade history and performance metrics</li>
-<li>✅ Performance charts and analytics</li>
-</ul>
-<p><strong>Notifications</strong>:</p>
-<ul>
-<li>✅ Telegram bot alerts for trade execution</li>
-<li>✅ Email notifications (SMTP support)</li>
-<li>✅ Trade execution logging</li>
-<li>✅ Error and warning alerts</li>
-</ul>
-<p><strong>DevOps &amp; Quality</strong>:</p>
-<ul>
-<li>✅ Docker and Docker Compose containerization</li>
-<li>✅ Multi-stage Dockerfile for optimized images</li>
-<li>✅ GitHub Actions CI/CD pipeline</li>
-<li>✅ Automated test execution on push/PR</li>
-<li>✅ CodeQL security scanning</li>
-<li>✅ PostgreSQL 16 service in docker-compose</li>
-</ul>
-<p><strong>Testing &amp; Code Quality</strong>:</p>
-<ul>
-<li>✅ 59 automated tests (pytest suite)</li>
-<li>✅ 45.44% code coverage</li>
-<li>✅ 100% MyPy type checking compliance</li>
-<li>✅ 100% Ruff linting compliance</li>
-<li>✅ Test coverage for all critical paths</li>
-<li>✅ Integration tests with real database</li>
-</ul>
-<p><strong>Documentation</strong>:</p>
-<ul>
-<li>✅ Comprehensive README.md</li>
-<li>✅ Code of Conduct</li>
-<li>✅ Contributing Guide</li>
-<li>✅ Rules for AI interaction</li>
-<li>✅ Complete GitHub Wiki with 15+ pages</li>
-<li>✅ Inline code documentation</li>
-<li>✅ API documentation (Swagger/OpenAPI)</li>
-</ul>
-<h3>Configuration</h3>
-<pre><code class="language-env"># Core API
-BINANCE_API_KEY=required
-BINANCE_API_SECRET=required
-BINANCE_TESTNET=false
+CHANGELOG
+Current Refactor Milestone — App Architecture Stabilization
+Improved
 
-# Trading
-INITIAL_BALANCE=10000.0
-RISK_PERCENT=2.0
-TRADING_PAIR=BTCUSDT
+The project has been significantly refactored from a src/-based structure into a cleaner production-style app/ architecture. The codebase is now organized around clear responsibilities:
 
-# Database
-DATABASE_URL=postgresql://postgres:password@localhost:5432/crypto_trading_bot
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=password
-POSTGRES_DB=crypto_trading_bot
+app/
+├── api/
+├── core/
+├── db/
+├── domain/
+├── guardrails/
+├── middleware/
+├── models/
+├── schemas/
+├── services/
+├── tools/
+├── utils/
+└── workers/
 
-# Notifications
-TELEGRAM_BOT_TOKEN=optional
-TELEGRAM_CHAT_ID=optional
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
+The biggest improvement is that the system now has a cleaner separation between the FastAPI backend, the trading worker, the machine learning services, the database layer, and the trading safety logic.
 
-# Application
-ENVIRONMENT=development
-LOG_LEVEL=INFO
-</code></pre>
-<h3>Technical Stack</h3>
+Key Changes Completed
+1. FastAPI API Layer Improved
 
-Component | Technology | Version
--- | -- | --
-Language | Python | 3.12+
-Web Framework | FastAPI | 0.111.0
-ORM | SQLAlchemy | 2.0.29
-Database | PostgreSQL | 16 (Alpine)
-ML Framework | XGBoost | 2.0.3
-Dashboard | Streamlit | 1.41.1
-Data Processing | Pandas | 2.2.1
-Technical Analysis | TA | 0.11.0
-Testing | pytest | 7.4.4
-Type Checking | mypy | 1.8.0
-Linting | Ruff | 0.3.5
-Notifications | python-telegram-bot | 20.7
+The FastAPI backend is now separated from the trading bot runner.
 
+Before, the project had logic mixed together across main.py, bot execution, model loading, and API routes.
 
-<h3>Performance Metrics</h3>
-<ul>
-<li><strong>Test Coverage</strong>: 45.44% (59 tests passing, 1 skipped)</li>
-<li><strong>Code Quality</strong>: 100% MyPy typed, 100% Ruff compliant</li>
-<li><strong>API Response Time</strong>: &lt; 200ms average</li>
-<li><strong>Trade Execution</strong>: ≤ 500ms order placement</li>
-<li><strong>Model Inference</strong>: &lt; 50ms per prediction</li>
-<li><strong>Data Processing</strong>: 100+ instruments/minute</li>
-</ul>
-<h3>Known Limitations (Intentional for v1.0.0)</h3>
-<ul>
-<li>Single trading pair only (BTCUSDT hardcoded, multi-pair planned for v1.1.0)</li>
-<li>Market orders only (limit orders planned for v1.2.0)</li>
-<li>Basic risk management (position sizing only, advanced planned for v1.1.0)</li>
-<li>No real-time model retraining (planned for v1.1.0)</li>
-<li>No sentiment analysis (planned for v2.0.0)</li>
-<li>Single exchange only (Binance; multi-exchange planned for v2.0.0)</li>
-<li>Manual strategy configuration</li>
-</ul>
-<h3>Breaking Changes</h3>
-<p>None (first release)</p>
-<h3>Deprecations</h3>
-<p>None (first release)</p>
-<h3>Security</h3>
-<ul>
-<li>✅ API keys stored in environment variables (never in code)</li>
-<li>✅ Secrets not logged or exposed</li>
-<li>✅ CodeQL scanning enabled</li>
-<li>✅ IP restriction support for API keys</li>
-<li>✅ HTTPS support ready</li>
-<li>✅ Database connection encryption ready</li>
-</ul>
-<h3>Migration Guide</h3>
-<p>N/A (first release)</p>
-<hr>
-<h2>Upcoming: v1.0.1 (March 2026)</h2>
-<h3>Planned Patch</h3>
-<ul>
-<li>[ ] Edge case handling in indicators</li>
-<li>[ ] Improved error messages</li>
-<li>[ ] Timezone bug fixes</li>
-<li>[ ] Better database connection handling</li>
-<li>[ ] Minor performance improvements</li>
-</ul>
-<hr>
-<h2>Upcoming: v1.1.0 (May 2026)</h2>
-<h3>Major Feature Release</h3>
-<ul>
-<li>[ ] Multi-pair concurrent trading</li>
-<li>[ ] Advanced risk management</li>
-<li>[ ] Real-time model retraining</li>
-<li>[ ] Enhanced backtesting</li>
-<li>[ ] Increased test coverage to 60%+</li>
-<li>[ ] Performance improvements</li>
-</ul>
-<hr>
-<h2>Upcoming: v1.2.0 (August 2026)</h2>
-<h3>Analytics &amp; Features Release</h3>
-<ul>
-<li>[ ] Advanced visualization</li>
-<li>[ ] Performance reports</li>
-<li>[ ] Paper trading mode</li>
-<li>[ ] Live testnet support</li>
-<li>[ ] Custom indicators</li>
-<li>[ ] Increased test coverage to 70%+</li>
-</ul>
-<hr>
-<h2>Upcoming: v2.0.0 (December 2026)</h2>
-<h3>Major Version with Breaking Changes</h3>
-<ul>
-<li>[ ] Multi-exchange support</li>
-<li>[ ] ML ensemble models</li>
-<li>[ ] Sentiment analysis</li>
-<li>[ ] API v2 redesign</li>
-<li>[ ] Database schema v2</li>
-<li>[ ] Python 3.13+ requirement</li>
-<li>[ ] Increased test coverage to 85%+</li>
-</ul>
-<hr>
-<h2>Installation</h2>
-<h3>Prerequisites</h3>
-<ul>
-<li>Python 3.12+</li>
-<li>Git</li>
-<li>Docker &amp; Docker Compose</li>
-<li>PostgreSQL 13+ (or use Docker)</li>
-<li>Binance account (free)</li>
-</ul>
-<h3>Quick Start</h3>
-<pre><code class="language-bash"># Clone
-git clone https://github.com/OVIE-web/MyTradingProject-crypto_trading_bot.git
-cd MyTradingProject-crypto_trading_bot
+Now:
 
-# Setup
-python -m venv .venv
-source .venv/bin/activate
-pip install uv
-uv pip install -e ".[dev]"
+app/main.py
 
-# Configure
-cp .env.example .env
-# Edit .env with your API keys
+is focused on running the FastAPI API, while:
 
-# Run
-docker-compose up -d
-uv run pytest -v
-python src/main_api.py
-</code></pre>
-<hr>
-<h2>Versioning</h2>
-<p>This project uses <a href="https://semver.org/">Semantic Versioning</a>:</p>
-<ul>
-<li><strong>MAJOR</strong> (v1.0.0): Breaking changes, API redesigns</li>
-<li><strong>MINOR</strong> (v1.x.0): New features, backward compatible</li>
-<li><strong>PATCH</strong> (v1.0.x): Bug fixes, backward compatible</li>
-</ul>
-<h3>Release Schedule</h3>
-<ul>
-<li><strong>Patch releases</strong>: As needed (typically every 2-4 weeks)</li>
-<li><str
+app/workers/bot_runner.py
+
+handles the background trading loop.
+
+This is a major production-readiness improvement because the API and worker can now be deployed as separate cloud services.
+
+2. Core Configuration Refactored
+
+The configuration layer has been cleaned up under:
+
+app/core/
+├── config.py
+├── env_loader.py
+├── security.py
+├── settings.py
+└── logging.py
+
+The model and data paths were corrected so the system no longer depends on old src/models/... paths.
+
+Current model path standard:
+
+models/xgboost_model.json
+
+Current data path standard:
+
+data/test_df_features.csv
+
+This improves portability across local development, Docker, testing, and future cloud deployment.
+
+3. Database Layer Refactored
+
+The database layer has been split into a cleaner production structure:
+
+app/db/
+├── database.py
+├── session.py
+├── init_db.py
+└── wait_for_postgres.py
+
+Improvements include:
+
+database.py          → engine, Base, SessionLocal
+session.py           → FastAPI get_db dependency
+init_db.py           → table initialization
+wait_for_postgres.py → Docker/cloud startup readiness check
+
+The Trade model was moved out of the database connection file and into:
+
+app/models/trade.py
+
+This is the correct production pattern.
+
+4. Services Layer Refactored
+
+The service layer is now much cleaner.
+
+Completed or improved services include:
+
+app/services/backtesting_service.py
+app/services/binance_service.py
+app/services/data_loader.py
+app/services/model_registry.py
+app/services/model_service.py
+app/services/training_service.py
+app/services/trade_execution_service.py
+app/services/notifications/
+
+Major improvements:
+
+backtesting logic separated
+Binance API logic separated
+data loading centralized
+model loading/training separated
+model registry cleaned
+training pipeline moved into service
+notifications separated
+trade execution logic tested
+
+This makes the codebase easier to test, debug, and extend.
+
+5. ML Model Handling Improved
+
+The XGBoost model handling is now cleaner.
+
+The model service now supports:
+
+model preparation
+training
+evaluation
+saving
+loading
+metadata storage
+prediction
+confidence scoring
+optional model registry
+
+The old fallback path:
+
+src/models/xgboost_model.json
+
+has been replaced with the correct production path:
+
+models/xgboost_model.json
+
+This fixes one of the main model path problems from the earlier structure.
+
+6. Worker Layer Improved
+
+The trading worker is now located at:
+
+app/workers/bot_runner.py
+
+It includes:
+
+async lifespan management
+Binance market data fetching
+feature calculation
+model prediction
+trade decision handling
+database persistence
+notification fallback
+run-once mode
+continuous loop mode
+graceful shutdown
+
+The tests confirm that the worker handles expected failure cases properly, including Binance failure, missing features, prediction errors, and database persistence failures. These appeared as error logs during testing, but the tests passed because the system handled them correctly.
+
+7. Test Suite Is Green
+
+Current test result:
+
+420 passed
+1 skipped
+4 warnings
+Total coverage: 85.52%
+
+That means the refactor did not break the project. The full test suite passed successfully.
+
+This is a very strong position for the project.
+
+Where We Are Right Now
+
+At this moment, the project is in a stable refactor checkpoint.
+
+Current Status
+Project structure:        Strongly improved
+FastAPI backend:          Working and tested
+Database layer:           Refactored and tested
+Services layer:           Mostly refactored
+Worker layer:             Working and tested
+ML model path:            Corrected
+Test suite:               Passing
+Coverage:                 85.52%
+Production readiness:     In progress, but much stronger than before
+
+The project is no longer just a basic trading bot script. It is becoming a modular AI-powered trading platform.
+
+What Has Improved Since Last Time
+Before
+
+The project had:
+
+mixed src imports
+unclear file responsibilities
+model files mixed with app models
+main.py doing too much
+database model mixed into database connection file
+old model paths pointing to src/models
+unclear FastAPI vs bot runner separation
+Now
+
+The project has:
+
+clean app/ architecture
+FastAPI separated from worker logic
+database layer separated properly
+services organized by responsibility
+XGBoost model stored in root models/
+.env paths corrected
+bot runner moved into workers
+pytest suite passing
+85.52% coverage
+cloud deployment structure becoming clear
+
+This is a big architectural improvement.
+
+Remaining Work
+
+The next work should be small and controlled.
+
+Priority 1: Clean old references
+
+Search and remove any remaining old imports:
+
+Select-String -Path .\app\**\*.py,.\tests\**\*.py -Pattern "src\."
+
+Goal:
+
+No active src imports
+Priority 2: Fix hardcoded worker values
+
+In app/workers/bot_runner.py, there is still evidence that the worker is using:
+
+binance.get_latest_ohlcv("BTCUSDT", "4h", limit=limit)
+
+This should use config values instead:
+
+binance.get_latest_ohlcv(
+    TRADE_SYMBOL,
+    TRADE_INTERVAL,
+    limit=limit,
+)
+
+This is not breaking tests, but it is important for production flexibility.
+
+Priority 3: Inspect warnings
+
+The tests passed, but there are still:
+
+4 warnings
+
+Run:
+
+python.exe -m pytest tests -q -ra
+
+or:
+
+python.exe -m pytest tests -q -W default
+
+Then we can clean the warnings.
+
+Priority 4: Prepare Docker/cloud deployment
+
+The project is close to being ready for this structure:
+
+api service      → uvicorn app.main:app
+worker service   → python -m app.workers.bot_runner
+postgres service → PostgreSQL
+frontend service → Streamlit or React dashboard
